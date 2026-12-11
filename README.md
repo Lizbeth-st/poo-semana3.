@@ -1,33 +1,22 @@
 """
-Módulo mascota.py
-Define la clase Mascota para el enfoque de Programación Orientada a Objetos.
+Programa 2: Programación Orientada a Objetos
+Archivo principal: crea objetos de la clase Mascota y ejecuta sus métodos.
 """
 
+from mascota import Mascota
 
-class Mascota:
-    """Representa una mascota con nombre, especie y edad (abstracción)."""
 
-    # Constructor: inicializa los atributos del objeto
-    def __init__(self, nombre, especie, edad):
-        self.nombre = nombre    # Atributo: nombre de la mascota
-        self.especie = especie  # Atributo: especie (perro, gato, etc.)
-        self.edad = edad        # Atributo: edad en años
+def main():
+    # Creación de dos objetos (instancias) de la clase Mascota
+    mascota1 = Mascota("Firulais", "Perro", 5)
+    mascota2 = Mascota("Michi", "Gato", 3)
 
-    # Método que muestra la información de la mascota
-    def mostrar_informacion(self):
-        print("\n=== Información de la mascota ===")
-        print(f"Nombre : {self.nombre}")
-        print(f"Especie: {self.especie}")
-        print(f"Edad   : {self.edad} año(s)")
+    # Se ejecutan los métodos de cada objeto
+    for mascota in (mascota1, mascota2):
+        mascota.mostrar_informacion()
+        mascota.hacer_sonido()
 
-    # Método que muestra el sonido según la especie
-    def hacer_sonido(self):
-        sonidos = {
-            "perro": "Guau guau",
-            "gato": "Miau",
-            "pájaro": "Pío pío",
-            "pajaro": "Pío pío",
-            "vaca": "Muuu",
-        }
-        sonido = sonidos.get(self.especie.lower(), "...(sonido desconocido)")
-        print(f"{self.nombre} dice: {sonido}")
+
+# Punto de entrada del programa
+if __name__ == "__main__":
+    main()
